@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "woocommerce": {
+      "command": "node",
+      "args": ["./mcp-server/build/index.js"],
+      "env": {
+        "WOOCOMMERCE_URL": "https://yourbud.co.za",
+        "WOOCOMMERCE_CONSUMER_KEY": "${WOOCOMMERCE_CONSUMER_KEY}",
+        "WOOCOMMERCE_CONSUMER_SECRET": "${WOOCOMMERCE_CONSUMER_SECRET}"
+      }
+    }
+  }
+}

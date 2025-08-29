@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YourBud AI Agent - Project Summary</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            color: #333;
+            font-size: 1.1em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #4a4a4a;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            color: #4a4a4a;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tech-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .tech-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .phase-timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+        
+        .phase-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .phase-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+        
+        .phase-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea30;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .flow-diagram {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .flow-step {
+            background: white;
+            border: 2px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px auto;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .flow-step::after {
+            content: '↓';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            color: #667eea;
+        }
+        
+        .flow-step:last-child::after {
+            display: none;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .header {
+                page-break-after: avoid;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+            
+            .phase-item {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌿 YourBud AI Agent</h1>
+            <div class="subtitle">Comprehensive Project Summary & Implementation Guide</div>
+        </div>
+        
+        <div class="content">
+            <h2>📋 Executive Summary</h2>
+            <div class="highlight-box">
+                <p><strong>Vision:</strong> Create an AI-powered cannabis recommendation system that connects users with personalized strain suggestions and local deals across South Africa, starting with a WhatsApp interface and expanding to a multi-vendor marketplace.</p>
+                <p><strong>Core Value Proposition:</strong> Transform YourBud from a single-city delivery service into South Africa's premier cannabis discovery platform, connecting users with the best deals and products based on their preferences and location.</p>
+            </div>
+
+            <h2>🎯 Project Objectives</h2>
+            <ol>
+                <li><strong>Personalized Recommendations:</strong> Build user profiles based on purchase history and preferences (indica/sativa, effects, flavors, price range)</li>
+                <li><strong>Multi-Vendor Marketplace:</strong> Connect users with cannabis deals from physical stores across South Africa</li>
+                <li><strong>Location-Based Discovery:</strong> Show users deals and specials from stores near their current location</li>
+                <li><strong>Simplified Onboarding:</strong> Streamline the membership verification process through WhatsApp</li>
+                <li><strong>Revenue Generation:</strong> Commission-based model from partner stores</li>
+            </ol>
+
+            <h2>🏗️ Technical Architecture</h2>
+            
+            <h3>System Overview</h3>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>Frontend Interfaces</strong>
+                    <span>WhatsApp Bot (Primary)<br>Website Chat Widget (Secondary)</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Backend</strong>
+                    <span>FastAPI<br>Python 3.11+</span>
+                </div>
+                <div class="tech-item">
+                    <strong>AI/ML</strong>
+                    <span>Claude API (Anthropic)<br>Custom recommendation engine</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Database</strong>
+                    <span>SQLite/PostgreSQL<br>Redis for caching</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Integrations</strong>
+                    <span>WooCommerce REST API<br>WhatsApp Business API<br>Google Maps API<br>Leafly API</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Infrastructure</strong>
+                    <span>AWS/Local Server<br>Docker containers</span>
+                </div>
+            </div>
+
+            <h3>Architecture Diagram</h3>
+            <div class="code-block">
+User Interfaces
+├── WhatsApp Bot (Primary Mobile Interface)
+│   ├── Conversational AI
+│   ├── Quick Actions Menu
+│   └── Location Services
+│
+├── Website Chat Widget (Testing/Desktop)
+│   ├── React Component
+│   ├── Embedded in WordPress
+│   └── Same Backend API
+│
+Backend Services (FastAPI)
+├── AI Service Layer
+│   ├── Claude API Integration
+│   ├── Conversation Management
+│   └── Intent Recognition
+│
+├── Recommendation Engine
+│   ├── User Profile Analysis
+│   ├── Strain Matching Algorithm
+│   ├── Location-Based Filtering
+│   └── Preference Learning
+│
+├── Data Integration Layer
+│   ├── WooCommerce REST API
+│   ├── Partner Store APIs/Scrapers
+│   ├── Leafly API (Strain Data)
+│   └── Google Maps API
+│
+├── Business Logic
+│   ├── Commission Tracking
+│   ├── Referral Management
+│   ├── Analytics Pipeline
+│   └── Notification Service
+│
+Database Layer
+├── User Profiles & Preferences
+├── Conversation History
+├── Strain Database (Enhanced)
+├── Partner Store Inventory
+└── Transaction Logs
+            </div>
+
+            <h2>🔐 WhatsApp Verification Flow</h2>
+            <div class="flow-diagram">
+                <h4>Simplified Digital Onboarding Process</h4>
+                
+                <div class="flow-step">
+                    <strong>Step 1: Initial Contact</strong>
+                    <p>User messages YourBud WhatsApp Bot<br>"Hi, I want to join YourBud"</p>
+                </div>
+                
+                <div class="flow-step">
+                    <strong>Step 2: ID Verification</strong>
+                    <p>Bot: "Please send a clear photo of your ID"<br>
+                    • User sends ID photo<br>
+                    • AWS Textract/OCR extracts details<br>
+                    • Auto-validates age (18+)</p>
+                </div>
+                
+                <div class="flow-step">
+                    <strong>Step 3: Proof of Residence</strong>
+                    <p>Bot: "Now send proof of residence (utility bill, bank statement)"<br>
+                    • User sends document photo<br>
+                    • OCR extracts address<br>
+                    • Validates matching with ID</p>
+                </div>
+                
+                <div class="flow-step">
+                    <strong>Step 4: Digital Membership Form</strong>
+                    <p>Bot: "Click this link to complete membership"<br>
+                    • Generates pre-filled form link<br>
+                    • User reviews auto-filled data<br>
+                    • Provides digital signature</p>
+                </div>
+                
+                <div class="flow-step">
+                    <strong>Step 5: Payment</strong>
+                    <p>Bot: "Complete R9 membership fee"<br>
+                    • Sends payment link (Yoco)<br>
+                    • Instant verification on payment<br>
+                    • Welcome message with member benefits</p>
+                </div>
+                
+                <div class="flow-step">
+                    <strong>Step 6: Profile Setup</strong>
+                    <p>Bot: "Let's personalize your experience!"<br>
+                    • Quick preference quiz<br>
+                    • First product recommendations<br>
+                    • Tutorial on using the bot</p>
+                </div>
+            </div>
+
+            <div class="success">
+                <strong>Benefits of Digital Flow:</strong>
+                <ul>
+                    <li>Reduces onboarding from days to minutes</li>
+                    <li>No scanning/faxing required</li>
+                    <li>Automated validation reduces manual work</li>
+                    <li>Better user experience</li>
+                    <li>All documents stored digitally and securely</li>
+                </ul>
+            </div>
+
+            <h2>🤖 User Profile & Learning System</h2>
+            
+            <h3>Profile Data Structure</h3>
+            <div class="code-block">
+class UserProfile:
+    # Basic Information
+    user_id: str
+    whatsapp_number: str
+    name: str
+    location: str
+    member_since: datetime
+    
+    # Preferences (Learned & Explicit)
+    strain_type_preference: List[str]  # ["sativa": 0.7, "indica": 0.3]
+    flavor_profiles: List[str]  # ["citrus", "earthy", "sweet"]
+    effect_preferences: List[str]  # ["relaxed", "creative", "energetic"]
+    
+    # Behavioral Data
+    avg_order_value: float
+    purchase_frequency: str  # "weekly", "bi-weekly", "monthly"
+    preferred_potency: dict  # {"thc": "15-20%", "cbd": "low"}
+    price_sensitivity: str  # "budget", "mid", "premium"
+    
+    # Purchase History
+    favorite_strains: List[str]
+    last_purchases: List[Order]
+    total_orders: int
+    
+    # Engagement Metrics
+    bot_interactions: int
+    recommendation_accepts: float  # acceptance rate
+    feedback_scores: List[int]
+    
+    # Location Preferences
+    preferred_stores: List[str]
+    travel_radius: int  # km willing to travel
+    last_location: Optional[Location]
+            </div>
+
+            <h3>How the System Gets Smarter</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Learning Method</th>
+                        <th>Data Collected</th>
+                        <th>Application</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Purchase Analysis</strong></td>
+                        <td>What users buy vs. what they view</td>
+                        <td>Refine recommendation accuracy</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Feedback Loops</strong></td>
+                        <td>Thumbs up/down on suggestions</td>
+                        <td>Adjust preference weights</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Time Patterns</strong></td>
+                        <td>When users order specific types</td>
+                        <td>Time-based recommendations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Collaborative Filtering</strong></td>
+                        <td>Users with similar profiles</td>
+                        <td>"Users like you also enjoyed..."</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Natural Language Processing</strong></td>
+                        <td>How users describe what they want</td>
+                        <td>Better intent understanding</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Location Patterns</strong></td>
+                        <td>Where users shop most often</td>
+                        <td>Prioritize nearby deals</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>💬 WhatsApp Bot Conversation Flows</h2>
+            
+            <h3>Onboarding Flow (New Users)</h3>
+            <div class="highlight-box">
+                <p><strong>Bot:</strong> "Hey! 👋 Welcome to YourBud AI! I'm here to help you discover the perfect cannabis products. Let's get to know your preferences in just a few quick questions!"</p>
+                
+                <p><strong>Question 1 - Experience Level:</strong><br>
+                "First up, how would you describe your cannabis journey?"<br>
+                🌱 New Explorer | 🌿 Casual Enjoyer | 🔥 Seasoned Connoisseur</p>
+                
+                <p><strong>Question 2 - Desired Effects:</strong><br>
+                "What kind of vibe are you usually looking for?"<br>
+                ⚡ Energized & Creative | 😌 Balanced & Chill | 😴 Relaxed & Sleepy | 💪 Pain Relief</p>
+                
+                <p><strong>Question 3 - Type Preference:</strong><br>
+                "Do you have a preference on strain type?"<br>
+                🚀 Sativa (Uplifting) | 🛋️ Indica (Relaxing) | ⚖️ Hybrid (Balanced) | 🎲 Mix it up!</p>
+                
+                <p><strong>Question 4 - Budget Range:</strong><br>
+                "What's your comfortable price range per purchase?"<br>
+                💵 R100-200 | 💎 R200-400 | 👑 R400+ | 🤷 Depends on quality</p>
+                
+                <p><strong>Question 5 - Flavors (Optional):</strong><br>
+                "Any flavors that particularly appeal to you?"<br>
+                🍋 Citrus | 🌲 Earthy/Pine | 🍓 Fruity/Sweet | 🌿 Herbal | ⭐ Surprise me!</p>
+            </div>
+
+            <h3>Returning User Interactions</h3>
+            <ul>
+                <li><strong>"What's new?"</strong> - Shows new products matching their profile</li>
+                <li><strong>"Deals near me"</strong> - Location-based recommendations</li>
+                <li><strong>"Reorder [product]"</strong> - Quick reorder previous purchases</li>
+                <li><strong>"Something for sleep"</strong> - Effect-based search</li>
+                <li><strong>"Under R200"</strong> - Budget-conscious suggestions</li>
+                <li><strong>"Like Purple Haze"</strong> - Similar strain recommendations</li>
+            </ul>
+
+            <h2>🏪 Multi-Vendor Integration</h2>
+            
+            <h3>Partner Store Management</h3>
+            <div class="highlight-box">
+                <h4>Data Standardization Strategy</h4>
+                <p>Since different stores may use different names for the same strains, we'll implement a mapping system:</p>
+            </div>
+
+            <div class="code-block">
+# Strain Normalization System
+strain_database = {
+    "purple_haze": {
+        "canonical_name": "Purple Haze",
+        "aliases": ["Purp Haze", "Purple H", "PH"],
+        "genetics": "Haze x Purple Thai",
+        "type": "Sativa-dominant",
+        "thc_range": "17-20%",
+        "terpenes": ["myrcene", "caryophyllene", "pinene"],
+        "effects": ["euphoric", "creative", "energetic"],
+        "medical": ["stress", "depression", "fatigue"]
+    }
+}
+
+# Store Inventory Mapping
+store_inventory = {
+    "yourbud": {
+        "Purple Haze": {"sku": "PH-001", "price": 300, "stock": 15}
+    },
+    "cape_cannabis_co": {
+        "Purp Haze": {"sku": "PURP-H", "price": 280, "stock": 8}
+    }
+}
+
+# Matching Algorithm
+def match_strain(store_name, strain_name):
+    # Fuzzy matching + alias checking
+    # Returns canonical strain ID
+            </div>
+
+            <h3>Partner Store Integration Options</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Integration Method</th>
+                        <th>Pros</th>
+                        <th>Cons</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>API Integration</strong></td>
+                        <td>Real-time updates, Automated</td>
+                        <td>Requires partner development</td>
+                        <td>Tech-savvy partners</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CSV/Excel Upload</strong></td>
+                        <td>Simple, No tech required</td>
+                        <td>Manual updates needed</td>
+                        <td>Small stores</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Web Scraping</strong></td>
+                        <td>No partner involvement</td>
+                        <td>Can break, Legal concerns</td>
+                        <td>Public websites</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WhatsApp Updates</strong></td>
+                        <td>Familiar interface</td>
+                        <td>Requires processing</td>
+                        <td>Non-technical partners</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Forms</strong></td>
+                        <td>Easy to use, Free</td>
+                        <td>Basic functionality</td>
+                        <td>Testing phase</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Commission & Tracking System</h3>
+            <div class="highlight-box">
+                <h4>Revenue Model</h4>
+                <ul>
+                    <li><strong>Commission Rate:</strong> 10-15% per referral (negotiable per partner)</li>
+                    <li><strong>Tracking Method:</strong> Unique referral codes per user/transaction</li>
+                    <li><strong>Reconciliation:</strong> Monthly reports with partner stores</li>
+                    <li><strong>Payment Terms:</strong> Net 30 days after month end</li>
+                </ul>
+            </div>
+
+            <h2>📍 Location-Based Features</h2>
+            
+            <h3>Privacy-First Location Handling</h3>
+            <ul>
+                <li><strong>Opt-in Only:</strong> Location only requested when user asks for "deals near me"</li>
+                <li><strong>Temporary Storage:</strong> Location data expires after 24 hours</li>
+                <li><strong>Anonymized Analytics:</strong> Only aggregate location data stored</li>
+                <li><strong>Clear Consent:</strong> Explicit permission request with usage explanation</li>
+                <li><strong>User Control:</strong> Can delete location history anytime</li>
+            </ul>
+
+            <h3>Google Maps Integration</h3>
+            <div class="code-block">
+# Location-Based Recommendation Flow
+async def get_nearby_deals(user_location, radius_km=10):
+    # 1. Get user's coordinates
+    lat, lng = user_location.latitude, user_location.longitude
+    
+    # 2. Find stores within radius
+    nearby_stores = await find_stores_in_radius(lat, lng, radius_km)
+    
+    # 3. Get user preferences
+    user_profile = await get_user_profile(user_id)
+    
+    # 4. Match deals with preferences
+    relevant_deals = []
+    for store in nearby_stores:
+        deals = await get_store_specials(store.id)
+        matched = filter_by_preferences(deals, user_profile)
+        relevant_deals.extend(matched)
+    
+    # 5. Sort by relevance and distance
+    ranked_deals = rank_recommendations(relevant_deals, user_profile, user_location)
+    
+    # 6. Generate directions link
+    for deal in ranked_deals:
+        deal.directions_url = generate_google_maps_url(
+            user_location, 
+            deal.store_location
+        )
+    
+    return ranked_deals[:5]  # Top 5 recommendations
+            </div>
+
+            <h2>📊 Implementation Timeline</h2>
+            
+            <div class="phase-timeline">
+                <div class="phase-item">
+                    <h4>Phase 1: Foundation (Weeks 1-2)</h4>
+                    <ul>
+                        <li>Set up FastAPI backend structure</li>
+                        <li>Create database schema (SQLite/PostgreSQL)</li>
+                        <li>Integrate Claude API</li>
+                        <li>Build basic recommendation engine</li>
+                        <li>Develop website chat widget for testing</li>
+                    </ul>
+                </div>
+                
+                <div class="phase-item">
+                    <h4>Phase 2: WhatsApp Integration (Weeks 3-4)</h4>
+                    <ul>
+                        <li>Configure WhatsApp Business API</li>
+                        <li>Implement digital verification flow</li>
+                        <li>Create conversation management system</li>
+                        <li>Build preference learning algorithm</li>
+                        <li>Test with select users</li>
+                    </ul>
+                </div>
+                
+                <div class="phase-item">
+                    <h4>Phase 3: Data Enhancement (Weeks 5-6)</h4>
+                    <ul>
+                        <li>Integrate Leafly API for strain data</li>
+                        <li>Build strain matching algorithm</li>
+                        <li>Enhance recommendation accuracy</li>
+                        <li>Implement feedback system</li>
+                        <li>Add WooCommerce MCP integration</li>
+                    </ul>
+                </div>
+                
+                <div class="phase-item">
+                    <h4>Phase 4: Multi-Vendor MVP (Weeks 7-10)</h4>
+                    <ul>
+                        <li>Develop partner onboarding system</li>
+                        <li>Create vendor dashboard</li>
+                        <li>Implement inventory sync methods</li>
+                        <li>Build commission tracking</li>
+                        <li>Test with 2-3 pilot stores</li>
+                    </ul>
+                </div>
+                
+                <div class="phase-item">
+                    <h4>Phase 5: Location Features (Weeks 11-12)</h4>
+                    <ul>
+                        <li>Integrate Google Maps API</li>
+                        <li>Implement location-based search</li>
+                        <li>Add navigation features</li>
+                        <li>Develop proximity notifications</li>
+                        <li>Ensure privacy compliance</li>
+                    </ul>
+                </div>
+                
+                <div class="phase-item">
+                    <h4>Phase 6: Scale & Optimize (Ongoing)</h4>
+                    <ul>
+                        <li>Onboard additional vendors</li>
+                        <li>Enhance AI recommendations</li>
+                        <li>Add predictive ordering</li>
+                        <li>Implement loyalty programs</li>
+                        <li>Expand to more cities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>💰 Budget Considerations</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Estimated Cost</th>
+                        <th>Frequency</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>WhatsApp Business API</td>
+                        <td>~$0.005-0.08 per message</td>
+                        <td>Per message</td>
+                    </tr>
+                    <tr>
+                        <td>Claude API</td>
+                        <td>~$15 per million tokens</td>
+                        <td>Usage-based</td>
+                    </tr>
+                    <tr>
+                        <td>Google Maps API</td>
+                        <td>$200 free credit/month</td>
+                        <td>Monthly</td>
+                    </tr>
+                    <tr>
+                        <td>AWS Infrastructure</td>
+                        <td>~$50-200</td>
+                        <td>Monthly</td>
+                    </tr>
+                    <tr>
+                        <td>Leafly API</td>
+                        <td>Varies</td>
+                        <td>Monthly/Annual</td>
+                    </tr>
+                    <tr>
+                        <td>Development Time</td>
+                        <td>200-300 hours</td>
+                        <td>One-time</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>🎯 Success Metrics</h2>
+            
+            <h3>Key Performance Indicators (KPIs)</h3>
+            <ul>
+                <li><strong>User Engagement:</strong> Daily/Monthly active users on WhatsApp bot</li>
+                <li><strong>Conversion Rate:</strong> Recommendations clicked → Store visits</li>
+                <li><strong>User Retention:</strong> % of users active after 30/60/90 days</li>
+                <li><strong>Recommendation Accuracy:</strong> Acceptance rate of suggestions</li>
+                <li><strong>Partner Success:</strong> Revenue generated for partner stores</li>
+                <li><strong>Commission Revenue:</strong> Monthly recurring revenue from referrals</li>
+                <li><strong>Geographic Expansion:</strong> Number of cities/stores covered</li>
+                <li><strong>User Satisfaction:</strong> NPS score and feedback ratings</li>
+            </ul>
+
+            <h2>⚠️ Risk Management</h2>
+            
+            <div class="warning">
+                <h3>Potential Challenges & Mitigation Strategies</h3>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Risk</th>
+                        <th>Impact</th>
+                        <th>Mitigation Strategy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Legal/Regulatory Changes</strong></td>
+                        <td>High</td>
+                        <td>Stay updated on cannabis laws, maintain compliance documentation, legal counsel on retainer</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Partner Store Resistance</strong></td>
+                        <td>Medium</td>
+                        <td>Start with tech-friendly stores, demonstrate value with pilot program, flexible integration options</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Privacy Concerns</strong></td>
+                        <td>High</td>
+                        <td>Implement POPIA compliance, transparent privacy policy, user data controls, encryption</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Technical Scalability</strong></td>
+                        <td>Medium</td>
+                        <td>Design for scale from start, use cloud infrastructure, implement caching, load testing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Recommendation Accuracy</strong></td>
+                        <td>Medium</td>
+                        <td>Continuous learning, user feedback loops, A/B testing, manual override options</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WhatsApp API Limits</strong></td>
+                        <td>Low</td>
+                        <td>Rate limiting, message queuing, fallback to SMS, business verification</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>🔧 Technical Implementation Details</h2>
+            
+            <h3>FastAPI Backend Structure</h3>
+            <div class="code-block">
+project/
+├── app/
+│   ├── main.py                 # FastAPI application
+│   ├── config.py                # Configuration settings
+│   ├── database.py              # Database connection
+│   │
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── chat.py              # Chat endpoints
+│   │   ├── recommendations.py   # Recommendation endpoints
+│   │   ├── users.py             # User management
+│   │   ├── vendors.py           # Vendor management
+│   │   └── webhooks.py          # WhatsApp webhooks
+│   │
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── ai_engine.py         # Claude integration
+│   │   ├── recommendation.py    # Recommendation logic
+│   │   ├── location.py          # Location services
+│   │   └── security.py          # Auth & encryption
+│   │
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── user.py              # User models
+│   │   ├── product.py           # Product models
+│   │   ├── vendor.py            # Vendor models
+│   │   └── conversation.py      # Chat models
+│   │
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── whatsapp.py          # WhatsApp integration
+│   │   ├── woocommerce.py       # WooCommerce integration
+│   │   ├── leafly.py            # Leafly API
+│   │   ├── maps.py              # Google Maps
+│   │   └── ocr.py               # Document processing
+│   │
+│   └── utils/
+│       ├── __init__.py
+│       ├── validators.py        # Input validation
+│       ├── formatters.py        # Response formatting
+│       └── helpers.py           # Utility functions
+│
+├── tests/                       # Test suite
+├── migrations/                  # Database migrations
+├── docker-compose.yml          # Docker configuration
+├── requirements.txt            # Python dependencies
+└── .env.example               # Environment variables
+            </div>
+
+            <h3>Database Schema</h3>
+            <div class="code-block">
+-- Users Table
+CREATE TABLE users (
+    id UUID PRIMARY KEY,
+    whatsapp_number VARCHAR(20) UNIQUE,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    id_number VARCHAR(20),
+    address TEXT,
+    member_status VARCHAR(20),
+    member_since TIMESTAMP,
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+
+-- User Preferences Table
+CREATE TABLE user_preferences (
+    user_id UUID REFERENCES users(id),
+    strain_type_preference JSONB,
+    flavor_profiles TEXT[],
+    effect_preferences TEXT[],
+    price_range_min DECIMAL,
+    price_range_max DECIMAL,
+    potency_preference JSONB,
+    updated_at TIMESTAMP
+);
+
+-- Conversation History Table
+CREATE TABLE conversations (
+    id UUID PRIMARY KEY,
+    user_id UUID REFERENCES users(id),
+    message_type VARCHAR(20),
+    message_content TEXT,
+    bot_response TEXT,
+    intent VARCHAR(50),
+    timestamp TIMESTAMP
+);
+
+-- Products Table (Enhanced)
+CREATE TABLE products (
+    id UUID PRIMARY KEY,
+    name VARCHAR(200),
+    canonical_name VARCHAR(200),
+    type VARCHAR(50),
+    thc_percentage DECIMAL,
+    cbd_percentage DECIMAL,
+    terpenes JSONB,
+    effects TEXT[],
+    flavors TEXT[],
+    medical_uses TEXT[],
+    genetics VARCHAR(200),
+    vendor_id UUID,
+    price DECIMAL,
+    stock_quantity INTEGER,
+    updated_at TIMESTAMP
+);
+
+-- Vendors Table
+CREATE TABLE vendors (
+    id UUID PRIMARY KEY,
+    name VARCHAR(200),
+    location_lat DECIMAL,
+    location_lng DECIMAL,
+    address TEXT,
+    city VARCHAR(100),
+    commission_rate DECIMAL,
+    integration_type VARCHAR(50),
+    active BOOLEAN,
+    created_at TIMESTAMP
+);
+
+-- Recommendations Table
+CREATE TABLE recommendations (
+    id UUID PRIMARY KEY,
+    user_id UUID REFERENCES users(id),
+    product_id UUID REFERENCES products(id),
+    vendor_id UUID REFERENCES vendors(id),
+    score DECIMAL,
+    reason TEXT,
+    accepted BOOLEAN,
+    feedback INTEGER,
+    created_at TIMESTAMP
+);
+
+-- Referrals Table
+CREATE TABLE referrals (
+    id UUID PRIMARY KEY,
+    user_id UUID REFERENCES users(id),
+    vendor_id UUID REFERENCES vendors(id),
+    referral_code VARCHAR(20) UNIQUE,
+    status VARCHAR(20),
+    commission_amount DECIMAL,
+    created_at TIMESTAMP,
+    completed_at TIMESTAMP
+);
+            </div>
+
+            <h3>API Endpoints</h3>
+            <div class="highlight-box">
+                <h4>Core WhatsApp Webhook</h4>
+                <code>POST /api/whatsapp/webhook</code> - Receives WhatsApp messages
+                
+                <h4>Recommendation Endpoints</h4>
+                <code>GET /api/recommendations/{user_id}</code> - Get personalized recommendations<br>
+                <code>POST /api/recommendations/feedback</code> - Submit recommendation feedback<br>
+                <code>GET /api/recommendations/nearby</code> - Location-based recommendations
+                
+                <h4>User Management</h4>
+                <code>POST /api/users/onboard</code> - Digital onboarding flow<br>
+                <code>GET /api/users/{user_id}/profile</code> - Get user profile<br>
+                <code>PUT /api/users/{user_id}/preferences</code> - Update preferences
+                
+                <h4>Vendor Integration</h4>
+                <code>GET /api/vendors/nearby</code> - Find nearby vendors<br>
+                <code>POST /api/vendors/{vendor_id}/inventory</code> - Update vendor inventory<br>
+                <code>GET /api/vendors/{vendor_id}/specials</code> - Get current specials
+            </div>
+
+            <h2>🚀 Getting Started Checklist</h2>
+            
+            <h3>Immediate Actions (Week 1)</h3>
+            <div class="success">
+                <ul style="list-style: none;">
+                    <li>☐ Set up WhatsApp Business account</li>
+                    <li>☐ Apply for WhatsApp Business API access</li>
+                    <li>☐ Create WooCommerce REST API keys</li>
+                    <li>☐ Set up development environment (FastAPI + PostgreSQL)</li>
+                    <li>☐ Configure Claude API access</li>
+                    <li>☐ Research Leafly API requirements</li>
+                    <li>☐ Identify 2-3 potential pilot partner stores</li>
+                </ul>
+            </div>
+
+            <h3>Technical Setup (Week 1-2)</h3>
+            <div class="success">
+                <ul style="list-style: none;">
+                    <li>☐ Initialize FastAPI project structure</li>
+                    <li>☐ Design and create database schema</li>
+                    <li>☐ Implement basic Claude integration</li>
+                    <li>☐ Create user profile system</li>
+                    <li>☐ Build recommendation engine v1</li>
+                    <li>☐ Develop website chat widget prototype</li>
+                    <li>☐ Set up Docker environment</li>
+                </ul>
+            </div>
+
+            <h3>Integration & Testing (Week 3-4)</h3>
+            <div class="success">
+                <ul style="list-style: none;">
+                    <li>☐ Connect WhatsApp Business API</li>
+                    <li>☐ Implement conversation flows</li>
+                    <li>☐ Build digital verification system</li>
+                    <li>☐ Test with internal team</li>
+                    <li>☐ Refine recommendation algorithm</li>
+                    <li>☐ Document API endpoints</li>
+                    <li>☐ Prepare pilot program materials</li>
+                </ul>
+            </div>
+
+            <h2>📝 Next Steps & Recommendations</h2>
+            
+            <div class="highlight-box">
+                <h3>Priority 1: Start with Website Widget</h3>
+                <p>Begin with a simple chat widget on yourbud.co.za to test the recommendation engine and conversation flows. This allows for rapid iteration without WhatsApp API complexity.</p>
+                
+                <h3>Priority 2: Build User Profile System</h3>
+                <p>Analyze existing order history to create initial user profiles. This data will train your recommendation engine before launching the full bot.</p>
+                
+                <h3>Priority 3: Partner Store Outreach</h3>
+                <p>Start conversations with 2-3 friendly cannabis stores in Cape Town or Johannesburg. Understanding their needs will shape the vendor integration design.</p>
+                
+                <h3>Priority 4: Legal Framework</h3>
+                <p>Consult with a legal advisor familiar with South African cannabis laws to ensure compliance, especially regarding advertising and location-based services.</p>
+            </div>
+
+            <h2>💡 Innovation Opportunities</h2>
+            
+            <h3>Future Enhancements</h3>
+            <ul>
+                <li><strong>Strain Discovery Tours:</strong> Curated experiences visiting multiple stores</li>
+                <li><strong>Social Features:</strong> Share favorites, follow trusted reviewers</li>
+                <li><strong>Subscription Boxes:</strong> Monthly curated selections based on preferences</li>
+                <li><strong>Educational Content:</strong> Terpene education, consumption methods, dosing guides</li>
+                <li><strong>Medical Integration:</strong> Connect with doctors for medical cannabis recommendations</li>
+                <li><strong>Loyalty Network:</strong> Cross-store loyalty points system</li>
+                <li><strong>Event Integration:</strong> Cannabis events, workshops, and meetups</li>
+                <li><strong>Grow Tracking:</strong> For home growers, track and share cultivation</li>
+            </ul>
+
+            <h2>📞 Contact & Support</h2>
+            
+            <div class="highlight-box">
+                <h3>Development Resources</h3>
+                <ul>
+                    <li><strong>WhatsApp Business API:</strong> <a href="https://business.whatsapp.com/developers">Documentation</a></li>
+                    <li><strong>Claude API:</strong> <a href="https://docs.anthropic.com">Anthropic Docs</a></li>
+                    <li><strong>WooCommerce REST API:</strong> <a href="https://woocommerce.github.io/woocommerce-rest-api-docs/">WooCommerce Docs</a></li>
+                    <li><strong>FastAPI:</strong> <a href="https://fastapi.tiangolo.com/">FastAPI Documentation</a></li>
+                    <li><strong>Google Maps Platform:</strong> <a href="https://developers.google.com/maps">Google Maps Docs</a></li>
+                </ul>
+            </div>
+
+            <div class="success">
+                <h3>🎯 Project Summary</h3>
+                <p>The YourBud AI Agent project represents a significant opportunity to revolutionize cannabis retail in South Africa. By combining personalized AI recommendations with location-based discovery and multi-vendor integration, YourBud can transform from a local delivery service into the country's premier cannabis discovery platform.</p>
+                
+                <p><strong>Key Success Factors:</strong></p>
+                <ul>
+                    <li>Start simple with a website widget MVP</li>
+                    <li>Focus on user experience and conversation quality</li>
+                    <li>Build strong partnerships with forward-thinking stores</li>
+                    <li>Maintain strict privacy and legal compliance</li>
+                    <li>Iterate based on user feedback and data</li>
+                </ul>
+                
+                <p><strong>Expected Outcome:</strong> Within 6 months, YourBud should have a fully functional AI-powered WhatsApp bot serving personalized recommendations to users across multiple South African cities, with a network of partner stores and a sustainable commission-based revenue model.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

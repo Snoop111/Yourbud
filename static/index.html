@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YourBud AI Chat - Cannabis Recommendations</title>
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌿 YourBud AI Chat</h1>
+            <p>Get personalized cannabis recommendations</p>
+        </div>
+        
+        <div class="chat-container">
+            <div class="messages" id="messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Hey! 👋 Welcome to YourBud AI! I'm here to help you discover the perfect cannabis products.</p>
+                        <p>What are you looking for today?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-container">
+                <input type="text" id="messageInput" placeholder="Ask for recommendations, strain info, or anything cannabis-related..." />
+                <button id="sendBtn">Send</button>
+            </div>
+        </div>
+        
+        <div class="recommendations" id="recommendations" style="display: none;">
+            <h3>💡 Recommendations</h3>
+            <div id="recommendationsList"></div>
+        </div>
+    </div>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>
